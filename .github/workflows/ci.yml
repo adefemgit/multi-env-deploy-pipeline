@@ -1,0 +1,38 @@
+name: ci pipeline 
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+
+
+    steps:
+      - name: checkout repository 
+        uses: actions/checkout@v4
+
+      - name: set up python
+        uses: actions/setup-python@v5
+        with:
+         python-version: '3.12'
+
+      - name: install reuirements 
+        run: pip install -r app/requirements.txt 
+
+      - name: run tests
+        run: pytest
+     
+      - name: build docker image
+        run: docker build -t myapp:ci .
+
+      - name: smoke test
+        run: | 
+          docker run -d --name ci-test -p 8080:8080 myapp:ci
+          sleep 3
+          curl --fail http://localhost:8080/health  
+       
+      

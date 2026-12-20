@@ -31,7 +31,7 @@ jobs:
 
       - name: smoke test
         run: | 
-          docker run -d --name -ci-test -p 8080:8080 myapp:ci
+          docker run -d --name ci-test -p 8080:8080 myapp:ci
           sleep 3
           curl --fail http://localhost:8080/health  
        

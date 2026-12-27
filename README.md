@@ -41,7 +41,7 @@ Open http://localhost:8080
 - [x] Docker Compose (staging + production)
 - [x] CI with GitHub Actions
 - [x] Push image to GHCR
-- [ ] Server setup
+- [x] Server setup
 - [ ] Auto-deploy to staging
 - [ ] Production deploy with approval
 - [ ] Health check and rollback

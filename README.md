@@ -37,11 +37,11 @@ Open http://localhost:8080
 ## Roadmap
 
 - [x] App and tests
-- [ ] Dockerfile
-- [ ] Docker Compose (staging + production)
-- [ ] CI with GitHub Actions
-- [ ] Push image to GHCR
-- [ ] Server setup
+- [x] Dockerfile
+- [x] Docker Compose (staging + production)
+- [x] CI with GitHub Actions
+- [x] Push image to GHCR
+- [x] Server setup
 - [ ] Auto-deploy to staging
 - [ ] Production deploy with approval
 - [ ] Health check and rollback
